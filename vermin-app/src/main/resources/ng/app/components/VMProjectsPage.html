@@ -1,0 +1,39 @@
+<wo:VMLook>
+	<div class="d-flex justify-content-between align-items-center mb-3">
+		<h2 class="mb-0">Projects</h2>
+		<a class="btn btn-primary" href="/new">New project</a>
+	</div>
+	<wo:repetition list="$broken" item="$currentBroken">
+		<div class="alert alert-danger">The file for <strong><wo:str value="$currentBroken.name" /></strong> can't be used: <wo:str value="$currentBroken.reason" /></div>
+	</wo:repetition>
+	<wo:if condition="$hasProjects" negate="$true">
+		<div class="card card-body text-secondary">No projects yet.</div>
+	</wo:if>
+	<wo:if condition="$hasProjects">
+		<div class="card">
+			<div class="table-responsive">
+				<table class="table card-table table-vcenter">
+					<thead>
+						<tr><th>Project</th><th>Branch</th><th>Goal</th><th>Latest build</th><th>When</th><th>Took</th><th></th></tr>
+					</thead>
+					<tbody>
+						<wo:repetition list="$projects" item="$currentProject">
+							<tr>
+								<td><wo:link href="$currentProjectURL"><wo:str value="$currentProject.name" /></wo:link></td>
+								<td><wo:str value="$currentProject.branch" /></td>
+								<td><wo:str value="$currentProject.goal.phase" /></td>
+								<td>
+									<wo:VMStatus build="$currentBuild" />
+									<wo:if condition="$hasCurrentBuild"><wo:link href="$currentBuildURL">#<wo:str value="$currentBuild.number" /></wo:link></wo:if>
+								</td>
+								<td><wo:str value="$currentBuildTime" /></td>
+								<td><wo:str value="$currentBuildDuration" /></td>
+								<td class="text-end"><wo:link class="btn btn-sm" action="$build">Build</wo:link></td>
+							</tr>
+						</wo:repetition>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</wo:if>
+</wo:VMLook>

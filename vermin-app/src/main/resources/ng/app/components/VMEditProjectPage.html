@@ -1,0 +1,26 @@
+<wo:VMLook>
+	<h2><wo:str value="$title" /></h2>
+	<wo:repetition list="$problems" item="$currentProblem">
+		<div class="alert alert-danger"><wo:str value="$currentProblem" /></div>
+	</wo:repetition>
+	<wo:form>
+		<div class="card card-body mb-3">
+			<wo:if condition="$isNew">
+				<label class="form-label">Name <wo:textfield class="form-control mt-1 mb-3" value="$projectName" autofocus="autofocus" /></label>
+			</wo:if>
+			<label class="form-label">Git repository <wo:textfield class="form-control mt-1 mb-3" value="$git" placeholder="git@github.com:someone/something.git" /></label>
+			<label class="form-label">Branch <wo:textfield class="form-control mt-1 mb-3" value="$branch" /></label>
+			<label class="form-label">JDK <wo:popUpButton class="form-select mt-1 mb-3" list="$jdks" item="$currentJDK" displayString="$currentJDK" selection="$jdk" /></label>
+			<label class="form-label">Path to the POM <wo:textfield class="form-control mt-1 mb-3" value="$pom" /></label>
+			<label class="form-label">Goal <wo:popUpButton class="form-select mt-1 mb-3" list="$goals" item="$currentGoal" displayString="$currentGoal.phase" selection="$goal" /></label>
+			<label class="form-label">More Maven arguments <wo:textfield class="form-control mt-1" value="$mavenArguments" placeholder="-DskipTests" /></label>
+		</div>
+		<div class="card card-body mb-3">
+			<h3>vermilingua</h3>
+			<label class="form-label">launch.jvm <span class="text-secondary">(java on the application server)</span> <wo:textfield class="form-control mt-1 mb-3" value="$launchJvm" placeholder="/opt/jdk-27/bin/java" /></label>
+			<label class="form-label">build.env <wo:textfield class="form-control mt-1" value="$buildEnv" /></label>
+		</div>
+		<wo:submit class="btn btn-primary" action="$save" value="Save" />
+		<wo:link class="btn" href="$cancelURL">Cancel</wo:link>
+	</wo:form>
+</wo:VMLook>

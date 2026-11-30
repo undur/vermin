@@ -1,0 +1,9 @@
+<wo:VMLook>
+	<div class="d-flex justify-content-between align-items-center mb-3">
+		<h2 class="mb-0"><wo:link href="$projectURL"><wo:str value="$build.project" /></wo:link> #<wo:str value="$build.number" /> <wo:VMStatus build="$build" /></h2>
+		<wo:if condition="$isUnfinished"><wo:link class="btn btn-outline-danger" action="$cancel">Cancel</wo:link></wo:if>
+	</div>
+	<p class="text-secondary"><wo:str value="$time" /> · <wo:str value="$build.branch" /> <code><wo:str value="$commit" /></code> · <wo:str value="$build.jdk" /> · <wo:str value="$duration" /></p>
+	<wo:container elementName="pre" id="log" data-url="$logURL" data-status="$status" style="min-height: 10em; white-space: pre-wrap;"></wo:container>
+	<wo:script filename="build-log.js" />
+</wo:VMLook>
